@@ -1,0 +1,44 @@
+{
+  "name": "biomon",
+  "productName": "Biomon",
+  "version": "0.1.17",
+  "private": true,
+  "description": "加密货币桌面盯盘窗口",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/2077wateR/Biomon.git"
+  },
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.ts",
+    "build": "npm run check && vite build",
+    "start": "electron .",
+    "package:linux": "npm run build && electron-packager . Biomon --platform=linux --arch=x64 --out=release --asar --overwrite --no-prune --ignore='^/(?!desktop(?:/|$)|dist(?:/|$)|package\\.json$).+' && node scripts/link-linux-sandbox.mjs",
+    "package:deb": "npm run build && node scripts/package-deb.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.22",
+    "@astryxdesign/theme-neutral": "0.7.22",
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@stylexjs/stylex": "0.19.2",
+    "lucide-react": "1.89.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.22",
+    "@electron/packager": "20.3.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.7.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  },
+  "desktopName": "biomon.desktop"
+}

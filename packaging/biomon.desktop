@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Biomon
+Comment=Live cryptocurrency watchlist
+Comment[zh_CN]=加密货币实时行情与自选列表
+Exec=/usr/lib/biomon/Biomon
+TryExec=/usr/lib/biomon/Biomon
+Icon=biomon
+Terminal=false
+Categories=Office;Finance;
+StartupNotify=true
+StartupWMClass=biomon
+Keywords=cryptocurrency;market;watchlist;
+Keywords[zh_CN]=加密货币;行情;盯盘;自选;

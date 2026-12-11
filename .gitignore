@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Third-party stock icons used by local builds.
+/src/stock-logos/*.webp
