@@ -6,17 +6,18 @@
 
 # Biomon
 
-**轻量级桌面行情盯盘窗口 — 实时追踪 Binance 现货、永续合约与股票挂钩永续合约**
+**轻量级跨平台桌面行情盯盘窗口 — 实时追踪 Binance 现货、永续合约与股票挂钩永续合约**
 
-*A compact, always-on-top desktop market monitor for Binance spot, perpetual futures, and stock-linked contracts.*
+*A compact, cross-platform, always-on-top desktop market monitor for Binance spot, perpetual futures, and stock-linked contracts.*
 
 **简体中文** · [English](README.en.md)
 
+[![GitHub Release](https://img.shields.io/github/v/release/2077wateR/Biomon?style=flat-square&color=faa13e)](https://github.com/2077wateR/Biomon/releases/latest)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-2ea44f?style=flat-square)](#下载与安装)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Platform](https://img.shields.io/badge/Linux-x64%20%7C%20.deb-FCC624?style=flat-square&logo=linux&logoColor=black)](#打包与安装)
 
 <br>
 
@@ -28,6 +29,7 @@
 
 ## 核心特性
 
+- **多平台桌面支持**：提供 **Windows (x64)**、**macOS (Apple Silicon / Intel)** 与 **Linux (Debian / Ubuntu `.deb`)** 预编译下载包，开箱即用，无需配置开发环境。
 - **多市场实时行情**：直连 Binance 公开 REST 与 WebSocket 接口，**无需 API Key**。覆盖主流加密货币现货、U 本位永续（USDⓈ-M）与币本位永续（COIN-M），支持断线自动降级轮询与一键重连。
 - **股票挂钩永续与中文搜索**：内置 200+ 股票与加密货币图标，支持通过交易对代码或中文公司名称（如「英伟达」「特斯拉」「苹果」）快速检索并加入自选。
 - **紧凑置顶盯盘体验**：无边框深色窗口，针对 340px–640px 窄屏侧边盯盘场景优化；支持一键窗口置顶（Always-on-Top），自动记忆窗口尺寸、位置与置顶状态。
@@ -79,15 +81,30 @@
 
 ---
 
-## 环境要求
+## 下载与安装
 
-- **Node.js** 22.13 或更高版本及 npm
-- **Linux 桌面环境**（已提供 x86-64 Electron 打包与 `.deb` 安装包脚本）
-- 可访问 Binance 公开 REST / WebSocket 行情接口的网络环境
+前往 [GitHub Releases](https://github.com/2077wateR/Biomon/releases/latest) 下载对应系统的最新版本，无需安装 Node.js：
+
+| 系统与架构 | 安装包 | 启动 / 安装方式 |
+| :--- | :--- | :--- |
+| **Windows (x64)** | `Biomon-<version>-windows-x64.zip` | 解压 ZIP 后运行 `Biomon.exe` |
+| **macOS · Apple 芯片 (arm64)** | `Biomon-<version>-macos-arm64.zip` | 解压 ZIP 后打开 `Biomon.app` |
+| **macOS · Intel (x64)** | `Biomon-<version>-macos-x64.zip` | 解压 ZIP 后打开 `Biomon.app` |
+| **Linux · Debian / Ubuntu (amd64)** | `biomon_<version>_amd64.deb` | `sudo apt install ./biomon_<version>_amd64.deb` |
+
+> **系统安全提示**：Windows 版目前未签署发行者证书，macOS 版为临时签名且未经 Apple 公证；首次打开时如遇系统安全拦截，请按系统提示允许运行。
 
 ---
 
-## 快速开始
+## 从源码运行
+
+### 环境要求
+
+- **Node.js** 22.13 或更高版本及 npm
+- **Windows / macOS / Linux** 桌面环境
+- 可访问 Binance 公开 REST / WebSocket 行情接口的网络环境
+
+### 安装与启动
 
 ```sh
 git clone https://github.com/2077wateR/Biomon.git
@@ -112,7 +129,7 @@ npm run dev
 
 ---
 
-## 打包与安装
+## 本地打包
 
 ### 构建 Debian / Ubuntu 安装包（`.deb`）
 
