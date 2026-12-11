@@ -1,18 +1,14 @@
 import { useId, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { Button } from '@astryxdesign/core/Button'
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput'
-import { CheckboxList, CheckboxListItem } from '@astryxdesign/core/CheckboxList'
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog'
 import { DropdownMenu, DropdownMenuDivider, DropdownMenuItem } from '@astryxdesign/core/DropdownMenu'
 import { IconButton } from '@astryxdesign/core/IconButton'
-import { Pagination } from '@astryxdesign/core/Pagination'
 import { HStack, Layout, LayoutContent, LayoutFooter, VStack } from '@astryxdesign/core/Layout'
 import { Text } from '@astryxdesign/core/Text'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { List, Pencil, Pin, PinOff, Plus, Trash2 } from 'lucide-react'
-import {
-  instrumentLabel, isInstrumentId, marketLabels, marketPair, searchInstruments, type Instrument, type InstrumentId,
-} from './market-data'
+import { marketLabels, marketPair, type InstrumentId } from './market-data'
 import { moveItem, removeWatchlistCodes, setWatchlistPin, type UpdateWatchlists, type Watchlist } from './preferences'
 import { SortableWatchlist, type WatchlistRow } from './SortableWatchlist'
 
@@ -60,20 +56,12 @@ function WatchlistDialog({ title, close, children, footer, scroll, form = false,
   )
 }
 
-function GroupNameForm({ initial, watchlists, instruments, close, update }: {
-  initial?: Watchlist; watchlists: Watchlist[]; instruments: Instrument[]; close: () => void; update: UpdateWatchlists
+function GroupNameForm({ initial, watchlists, close, update }: {
+  initial?: Watchlist; watchlists: Watchlist[]; close: () => void; update: UpdateWatchlists
 }) {
   const formId = useId()
   const [name, setName] = useState(initial?.name ?? '')
-  const [codes, setCodes] = useState<InstrumentId[]>([])
-  const [query, setQuery] = useState('')
-  const [page, setPage] = useState(1)
   const [error, setError] = useState('')
-  const matches = initial ? [] : searchInstruments(instruments, query)
-  const size = 8
-  const currentPage = Math.min(page, Math.max(1, Math.ceil(matches.length / size)))
-  const choices = matches.slice((currentPage - 1) * size, currentPage * size)
-  const visibleIds = new Set(choices.map(item => item.id))
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -90,7 +78,7 @@ function GroupNameForm({ initial, watchlists, instruments, close, update }: {
       update(lists => lists.map(list => list.id === initial.id ? { ...list, name: trimmed } : list))
     } else {
       const id = crypto.randomUUID()
-      update(lists => [...lists, { id, name: trimmed, codes, pinned: [] }], id)
+      update(lists => [...lists, { id, name: trimmed, codes: [], pinned: [] }], id)
     }
     close()
   }
@@ -102,24 +90,9 @@ function GroupNameForm({ initial, watchlists, instruments, close, update }: {
         <Button label="保存" variant="primary" size="sm" type="submit" form={formId}/>
       </HStack>}>
       <form id={formId} onSubmit={submit}>
-        <VStack gap={3}>
-          <TextInput label="分组名称" isRequired hasAutoFocus value={name}
-            onChange={value => { setName(value); setError('') }}
-            status={error ? { type: 'error', message: error } : undefined}/>
-          {!initial && <>
-            <TextInput label="搜索要加入的交易对" value={query}
-              onChange={value => { setQuery(value); setPage(1) }}/>
-            {choices.length ? <CheckboxList label={`已选 ${codes.length} 项`} density="compact" value={codes}
-              onChange={values => setCodes(previous => [
-                ...previous.filter(id => !visibleIds.has(id)),
-                ...values.filter(isInstrumentId).filter(id => visibleIds.has(id)),
-              ])}>
-              {choices.map(coin => <CheckboxListItem key={coin.id} value={coin.id} label={instrumentLabel(coin)}/>)}
-            </CheckboxList> : <Text as="p" color="secondary">没有匹配的交易对</Text>}
-            {matches.length > size && <Pagination page={currentPage} totalItems={matches.length} pageSize={size}
-              variant="compact" size="sm" label="候选交易对翻页" onChange={setPage}/>}
-          </>}
-        </VStack>
+        <TextInput label="分组名称" htmlName="name" enterKeyHint="done" isRequired hasAutoFocus value={name}
+          onChange={value => { setName(value); setError('') }}
+          status={error ? { type: 'error', message: error } : undefined}/>
       </form>
     </WatchlistDialog>
   )
@@ -236,8 +209,8 @@ function ManageGroups({ watchlists, update, close, add, rename }: {
 
 type Screen = { type: 'symbols' | 'groups' } | { type: 'name'; id?: string; back?: 'groups' }
 
-export function WatchlistControls({ watchlists, active, instruments, choose, update }: {
-  watchlists: Watchlist[]; active: Watchlist; instruments: Instrument[]
+export function WatchlistControls({ watchlists, active, choose, update }: {
+  watchlists: Watchlist[]; active: Watchlist
   choose: (id: string) => void; update: UpdateWatchlists
 }) {
   const [screen, setScreen] = useState<Screen>()
@@ -258,7 +231,7 @@ export function WatchlistControls({ watchlists, active, instruments, choose, upd
       {screen?.type === 'groups' && <ManageGroups watchlists={watchlists} update={update} close={close}
         add={() => setScreen({ type: 'name', back: 'groups' })}
         rename={id => setScreen({ type: 'name', id, back: 'groups' })}/>}
-      {screen?.type === 'name' && <GroupNameForm watchlists={watchlists} instruments={instruments} initial={watchlists.find(list => list.id === screen.id)}
+      {screen?.type === 'name' && <GroupNameForm watchlists={watchlists} initial={watchlists.find(list => list.id === screen.id)}
         update={update} close={() => screen.back ? setScreen({ type: screen.back }) : close()}/>}
     </>
   )

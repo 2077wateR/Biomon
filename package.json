@@ -1,7 +1,7 @@
 {
   "name": "biomon",
   "productName": "Biomon",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "private": true,
   "description": "加密货币桌面盯盘窗口",
   "license": "MIT",

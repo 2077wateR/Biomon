@@ -98,19 +98,19 @@ function InstrumentName({ coin, showSpotPair = false }: { coin: Instrument; show
 function SeriesPanel({ coin, period, setPeriod }: { coin: Instrument; period: ChartPeriod; setPeriod: (period: ChartPeriod) => void }) {
   const [retry, setRetry] = useState(0)
   const result = useChart(coin.id, period, retry)
+  const candles = result.data
+  const showChart = candles && candles.length >= 2
   return (
     <>
       <section className="range-controls" role="group" aria-label="走势周期">
         {periodKeys.map(value => <button key={value} type="button" className="range-button"
           aria-pressed={period === value} onClick={() => setPeriod(value)}>{value}</button>)}
+        <output className="panel-note">{result.stale && showChart ? '走势更新中断' : ''}</output>
       </section>
-      {result.data && result.data.length >= 2 ? (
-        <>
-          <PriceChart key={coin.id + period} candles={result.data} period={period}
-            quote={coin.quote} precision={coin.priceDecimals} market={coin.market}
-            label={`${instrumentLabel(coin)} ${period} 周期`}/>
-          {result.stale && <span className="panel-note" role="status">走势更新中断</span>}
-        </>
+      {showChart ? (
+        <PriceChart key={coin.id + period} candles={candles} period={period}
+          quote={coin.quote} precision={coin.priceDecimals} market={coin.market}
+          label={`${instrumentLabel(coin)} ${period} 周期`}/>
       ) : (
         <section className="chart-empty" role="status">
           {result.pending ? '正在获取走势…' : '暂时无法获取走势'}
@@ -130,6 +130,8 @@ function Featured({ coin, tickers, watching, toggle, period, setPeriod }: Featur
   const ticker = tickers[coin.id]
   const quoteVolume = ticker && (coin.market !== 'coinm' ? ticker.volume
     : coin.contractSize === undefined ? undefined : ticker.volume * coin.contractSize)
+  const stockTitle = coin.isStock ? `${coin.symbol} 永续` : undefined
+  const subtitle = coin.isStock || coin.market === 'spot' ? coin.name : `${coin.symbol}永续`
   return (
     <section aria-label="选中币种行情">
       <Card padding={0}>
@@ -137,8 +139,8 @@ function Featured({ coin, tickers, watching, toggle, period, setPeriod }: Featur
           <div className="quote-head">
             <CoinGlyph coin={coin}/>
             <div className="quote-name">
-              <h2>{coin.isStock ? `${coin.symbol} 永续` : <>{coin.code}<small>/ {coin.quote}</small></>}</h2>
-              <p>{coin.isStock || coin.market === 'spot' ? coin.name : `${coin.symbol}永续`}</p>
+              <h2 title={stockTitle}>{stockTitle ?? <>{coin.code}<small>/ {coin.quote}</small></>}</h2>
+              <p title={subtitle}>{subtitle}</p>
             </div>
             <FavoriteButton coin={coin} watching={watching} toggle={toggle}/>
           </div>
@@ -269,7 +271,6 @@ function Markets({ selected, watchlists, activeList, tickers, catalogue, attempt
         <HStack gap={1} vAlign="center">
           <button type="button" className="add-button" onClick={openSearch}><Plus size={14} aria-hidden="true"/>添加币种</button>
           <WatchlistControls watchlists={watchlists} active={activeList}
-            instruments={catalogue.instruments}
             choose={chooseWatchlist}
             update={(apply, id) => { updateWatchlists(apply, id); resetPage(); setSort(null) }}/>
         </HStack>
@@ -437,8 +438,7 @@ export function App() {
   }, [])
 
   function select(selected: InstrumentId) {
-    setPreferences(previous => ({ ...previous, selected }))
-    content.current?.scrollTo({ top: 0 })
+    setPreferences(previous => previous.selected === selected ? previous : { ...previous, selected })
   }
   function toggle(code: InstrumentId) {
     setPreferences(previous => ({

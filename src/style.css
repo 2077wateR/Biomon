@@ -131,6 +131,7 @@ button:active { background-color: var(--raised); }
 img.coin-glyph { object-fit: contain; }
 .quote-head .coin-glyph { inline-size: 2.1rem; }
 .quote-name { flex: 1; min-inline-size: 0; }
+.quote-name h2, .quote-name p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .quote-name h2 { font-size: .99rem; line-height: 1.25; font-weight: 750; }
 .quote-name h2 small { color: var(--quiet); font: 500 .7rem var(--mono); margin-inline-start: .32rem; }
 .quote-name p { color: var(--quiet); font-size: .7rem; margin-block-start: .13rem; }
@@ -151,9 +152,13 @@ img.coin-glyph { object-fit: contain; }
 .change-chip.down { background: var(--negative-bg); }
 
 .quote-view {
+  --chart-caption-height: 1.05rem;
+  --chart-plot-height: 8.2rem;
+  --chart-times-height: 1.1rem;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto calc(var(--chart-caption-height) + var(--chart-plot-height) + var(--chart-times-height));
   gap: .4rem;
   padding: .15rem .75rem .55rem;
 }
@@ -163,9 +168,10 @@ img.coin-glyph { object-fit: contain; }
 .range-button:hover { color: var(--text); background: var(--hover); }
 
 .price-chart, .chart-empty { min-inline-size: 0; }
-.price-chart { border-radius: .3rem; }
-.chart-caption { display: flex; justify-content: space-between; color: var(--muted); font-size: .64rem; min-block-size: 1.05rem; padding-inline: .15rem; }
-.plot { display: grid; grid-template-columns: minmax(0, 1fr) var(--chart-axis); grid-template-rows: minmax(0, 1fr); block-size: 8.2rem; }
+.price-chart { display: grid; grid-template-rows: var(--chart-caption-height) var(--chart-plot-height) 1fr; border-radius: .3rem; }
+.chart-caption { display: flex; justify-content: space-between; color: var(--muted); font-size: .64rem; padding-inline: .15rem; }
+.chart-caption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plot { display: grid; grid-template-columns: minmax(0, 1fr) var(--chart-axis); grid-template-rows: minmax(0, 1fr); }
 .plot > svg { inline-size: 100%; block-size: 100%; cursor: crosshair; overflow: visible; }
 .chart-grid { stroke: var(--line); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .chart-line { fill: none; stroke: var(--chart-accent); stroke-width: 1.45; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
@@ -175,7 +181,7 @@ img.coin-glyph { object-fit: contain; }
 .chart-axis { display: flex; flex-direction: column; justify-content: space-between; align-items: end; padding: 0 .15rem 1.95rem .25rem; color: var(--quiet); font: .59rem var(--mono); }
 .chart-times { display: flex; justify-content: space-between; padding: .24rem calc(var(--chart-axis) - .35rem) 0 .15rem; color: var(--muted); font: .61rem var(--mono); }
 .chart-empty { display: grid; align-content: center; justify-items: center; gap: .45rem; min-block-size: 9.16rem; color: var(--quiet); font-size: .77rem; }
-.panel-note { grid-column: 1 / -1; color: var(--gold); font-size: .69rem; }
+.panel-note { margin-inline-start: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gold); font-size: .69rem; }
 .text-button { color: var(--gold); padding: .2rem .4rem; border-radius: .3rem; }
 .text-button:hover { background: var(--gold-surface); }
 
